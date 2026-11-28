@@ -151,9 +151,15 @@ impl ZmpPreviewController {
             states.push(state);
 
             let mut input = -dot(&self.gains.feedback, &state);
-            for preview in 0..self.preview_steps {
+            for (preview, gain) in self
+                .gains
+                .preview
+                .iter()
+                .enumerate()
+                .take(self.preview_steps)
+            {
                 let target = (index + 1 + preview).min(sample_count - 1);
-                input += self.gains.preview[preview] * reference_zmp_m[target];
+                input += gain * reference_zmp_m[target];
             }
             state = ax_plus_bu(&self.a, &self.b, &state, input);
         }

@@ -1,8 +1,9 @@
-//! Backend-neutral legged walking pattern generation for Robot Native Engine.
+//! Backend-neutral legged walking pattern generation.
 //!
-//! `rne_legged` is the deterministic template layer that sits above the native
-//! articulated dynamics crate: it turns a footstep sequence into a physically
-//! meaningful center-of-mass trajectory using the Linear Inverted Pendulum
+//! `robot_locomotion` is a deterministic template layer that sits above an
+//! articulated dynamics or whole-body control layer: it turns a footstep
+//! sequence into a physically meaningful center-of-mass trajectory using the
+//! Linear Inverted Pendulum
 //! Model (LIPM), the Divergent Component of Motion (DCM), capture-point foot
 //! placement, and Kajita-style ZMP preview control.
 //!
@@ -13,8 +14,8 @@
 //!
 //! # Coordinates
 //!
-//! RNE worlds are Y-up: the vertical axis is `Y` and the walking plane is
-//! `X`/`Z`. [`Horizontal`] stores the two horizontal components. Positions are
+//! Worlds are Y-up (as in RobotNativeEngine, where this crate began): the
+//! vertical axis is `Y` and the walking plane is `X`/`Z`. [`Horizontal`] stores the two horizontal components. Positions are
 //! in meters and angles in radians, following the repository unit convention.
 
 #![deny(missing_docs)]

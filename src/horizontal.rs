@@ -1,6 +1,6 @@
 //! Two-dimensional horizontal geometry for walking patterns.
 
-use rne_math::Vec3;
+use glam::DVec3 as Vec3;
 use serde::{Deserialize, Serialize};
 use std::ops::{Add, Mul, Sub};
 
@@ -8,7 +8,7 @@ use std::ops::{Add, Mul, Sub};
 ///
 /// The world is Y-up, so the vertical component is not stored here. Use
 /// [`Horizontal::to_world`] to lift a horizontal value to a world
-/// [`rne_math::Vec3`] at a chosen height.
+/// [`glam::DVec3`] at a chosen height.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct Horizontal {
     /// World `X` component in meters.

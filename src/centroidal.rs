@@ -13,7 +13,7 @@
 //! `yxyang/cajun` (Centroidal QP controller) and `go2-convex-mpc`
 //! (contact-force optimization with Raibert foot placement and quintic swing).
 
-use rne_math::{Quat, Vec3};
+use glam::{DQuat as Quat, DVec3 as Vec3};
 use serde::{Deserialize, Serialize};
 
 /// Row-major `3x3` matrix.
